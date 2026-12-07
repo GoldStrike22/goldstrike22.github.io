@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моя игра — скачать</title>
+<style>
+  :root {
+    --bg: #1b1b17;
+    --panel: #2a2a24;
+    --edge-light: #4a4a40;
+    --edge-dark: #0f0f0c;
+    --text: #d8d4c4;
+    --muted: #9a9684;
+    --accent: #ffb000;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Courier New", ui-monospace, monospace;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 16px 48px;
+  }
+  h1 {
+    color: var(--accent);
+    font-size: 2rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 4px;
+    overflow-wrap: anywhere;
+  }
+  .tag { color: var(--muted); margin: 0 0 28px; }
+  .panel {
+    background: var(--panel);
+    border: 2px solid;
+    border-color: var(--edge-light) var(--edge-dark) var(--edge-dark) var(--edge-light);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    color: var(--accent);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0 0 12px;
+  }
+  .btn {
+    display: block;
+    text-align: center;
+    background: var(--accent);
+    color: #1b1b17;
+    font-weight: bold;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 18px 12px;
+    text-decoration: none;
+    border: 2px solid;
+    border-color: #ffd070 #a06f00 #a06f00 #ffd070;
+  }
+  .btn:active { border-color: #a06f00 #ffd070 #ffd070 #a06f00; }
+  .small { color: var(--muted); font-size: 0.85rem; margin: 10px 0 0; text-align: center; }
+  ol { padding-left: 1.3em; margin: 0; }
+  li { margin-bottom: 8px; }
+  li:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Моя игра</h1>
+  <p class="tag">Мобильный шутер в стиле GoldSrc. Играй с друзьями по интернету.</p>
+
+  <div class="panel">
+    <a class="btn" id="download" href="#">Скачать для Android</a>
+    <p class="small" id="info">Файл .apk, подходит только для Android</p>
+  </div>
+
+  <div class="panel">
+    <h2>Как установить</h2>
+    <ol>
+      <li>Нажми «Скачать» и дождись загрузки файла.</li>
+      <li>Открой скачанный файл (он в «Загрузках» или в уведомлении браузера).</li>
+      <li>Если телефон спросит разрешение, разреши установку из этого источника (из браузера).</li>
+      <li>Если появится предупреждение защиты, выбери «Всё равно установить». Игры нет в Google Play, поэтому телефон осторожничает.</li>
+      <li>Запусти игру.</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h2>Как играть вместе</h2>
+    <ol>
+      <li>Один игрок нажимает Host Online. Вверху экрана появится код.</li>
+      <li>Остальные вводят этот код и нажимают Join Online.</li>
+      <li>Подойди к оружию, чтобы подобрать его, и стреляй кнопкой огня.</li>
+    </ol>
+  </div>
+
+  <p class="small">Игра в разработке.</p>
+</div>
+
+<script>
+  // ===== Настройки =====
+  var GAME_TITLE = "GoldStrike";   // название игры
+  var APK_NAME = "GoldStrike.apk";     // имя файла в Release (латиница, без пробелов)
+  var MANUAL_LINK = "";          // своя ссылка на скачивание; если пусто, ссылка соберётся сама
+  // =====================
+
+  document.title = GAME_TITLE + " — скачать";
+  document.getElementById("title").textContent = GAME_TITLE;
+
+  var link = MANUAL_LINK;
+  if (!link && location.hostname.endsWith(".github.io")) {
+    // Адрес страницы: НИК.github.io/РЕПОЗИТОРИЙ/ , из него собираем ссылку на последний релиз
+    var user = location.hostname.split(".")[0];
+    var repo = location.pathname.split("/")[1];
+    // Для короткого адреса НИК.github.io пути нет: репозиторий называется так же, как адрес
+    if (!repo || repo.endsWith(".html")) repo = location.hostname;
+    if (repo) {
+      link = "https://github.com/" + user + "/" + repo + "/releases/latest/download/" + APK_NAME;
+    }
+  }
+
+  var button = document.getElementById("download");
+  if (link) {
+    button.href = link;
+  } else {
+    document.getElementById("info").textContent = "Ссылка заработает, когда страница будет на GitHub Pages";
+  }
+</script>
+</body>
+</html>
